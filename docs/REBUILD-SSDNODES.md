@@ -11,8 +11,8 @@ The POC was fully decommissioned to stop Confluent, AWS and Vultr charges.
 | GitHub repo, Actions workflow | Kept | No |
 | GHCR images (`ngfwa-producer`, `ngfwa-consumer`, `ngfwa-agent`) | Kept | No, unless code changes |
 | `k8s/` manifests | Kept; **producer and consumer set to `replicas: 0`** | Set back to 1 (step 9) |
-| Vultr VPS (64.177.51.202) | Destroyed | Yes: new SSD Nodes VPS |
-| Confluent S3 sink connector + DLQ topic `dlq-lcc-w7yrr9j` | Deleted | Yes |
+| Vultr VPS | Destroyed | Yes: new SSD Nodes VPS |
+| Confluent S3 sink connector + its DLQ topic | Deleted | Yes |
 | Confluent Kafka API keys (both) | Deleted | Yes |
 | Confluent Basic cluster + topic `ngfwa-telemetry` | Deleted (teardown step) | Yes |
 | Schema subject `ngfwa-telemetry-value` + SR API key | Deleted (teardown step) | Yes |
@@ -27,7 +27,7 @@ If any teardown step was skipped, reuse that resource instead of recreating it.
 ## 0. Prerequisites
 
 - SSD Nodes account; Confluent Cloud account; AWS account (us-east-1)
-- **AWS account `jonsantos-lab` is on the Free plan, which expires Apr 10, 2027.** If you're rebuilding after that date, upgrade it to the Paid plan before then. If you don't, AWS closes the account and erases it 90 days later.
+- If the AWS account is on the Free plan, check its end date before rebuilding. An expired Free plan closes the account and erases it 90 days later; upgrade to the Paid plan first.
 - Laptop with `ssh`, `git`, and optionally the `confluent` and `aws` CLIs
 - Local clone of this repo
 
