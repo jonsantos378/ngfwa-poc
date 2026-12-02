@@ -20,6 +20,8 @@ The POC was fully decommissioned to stop Confluent, AWS and Vultr charges.
 | S3 bucket, IAM role, IAM policy | Deleted (teardown step) | Yes |
 | Postgres data (`telemetry_events`, `kb_chunks`) | Lost with the VPS | No: telemetry is synthetic; `kb-ingest` rebuilds `kb_chunks` |
 
+**The Confluent Cloud organization itself was deleted**, so a rebuild starts with a fresh Confluent sign-up: new organization, new environment, and a new Schema Registry endpoint URL.
+
 If any teardown step was skipped, reuse that resource instead of recreating it.
 
 ## 0. Prerequisites
