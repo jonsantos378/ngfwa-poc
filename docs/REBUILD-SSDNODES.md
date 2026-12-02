@@ -27,6 +27,7 @@ If any teardown step was skipped, reuse that resource instead of recreating it.
 ## 0. Prerequisites
 
 - SSD Nodes account; Confluent Cloud account; AWS account (us-east-1)
+- **AWS account `jonsantos-lab` is on the Free plan, which expires Apr 10, 2027.** If you're rebuilding after that date, upgrade it to the Paid plan before then. If you don't, AWS closes the account and erases it 90 days later.
 - Laptop with `ssh`, `git`, and optionally the `confluent` and `aws` CLIs
 - Local clone of this repo
 
